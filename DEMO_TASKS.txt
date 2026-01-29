@@ -1,0 +1,259 @@
+# Demo Task Scenarios for Windows AI Agent
+
+## DEMO_TASKS.txt
+
+```
+WINDOWS AI AGENT - DEMONSTRATION SCENARIOS
+==========================================
+
+Copy-paste these goals when prompted by agent.py to demonstrate different capabilities.
+Each scenario tests specific tool combinations and decision-making patterns.
+
+SCENARIO 1: FACE TRACKING IN VIDEO (Annotation + Continuous Movement)
+======================================================================
+Goal: watch youtube video and continuously track all human faces by annotating each unique person with label face1 face2 face3 etc, move cursor between faces every 2 seconds, if face disappears remove that annotation
+
+Expected Behavior:
+- Model scans video for faces
+- Annotates each unique face (face1, face2, face3...)
+- Moves cursor to each face in rotation
+- Removes annotations when faces leave frame
+- Builds spatial database of all detected people
+- Demonstrates: annotate, move, recall tools in coordination
+
+Duration: Continuous (stop manually when satisfied)
+Tools Used: annotate, move, recall
+Success Criteria: Multiple faces annotated with unique labels, cursor tracking faces smoothly
+
+
+SCENARIO 2: CREATIVE PAINTING TASK (Multi-step Application Control)
+====================================================================
+Goal: open paint application, draw a simple cat face using mouse movements (two circles for eyes at top, one arc for smile at bottom), save file as cat.png to desktop, then close paint
+
+Expected Behavior:
+- Opens Start menu (click at normalized coords)
+- Types "paint" in search
+- Clicks Paint application
+- Draws simple shapes using move tool (no clicks except for tool selection)
+- Clicks File menu
+- Clicks Save As
+- Types filename "cat.png"
+- Saves to desktop path
+- Closes application
+- Demonstrates: Complex multi-step workflow with state management
+
+Duration: 15-30 steps
+Tools Used: click, move, type
+Success Criteria: cat.png file exists on desktop with simple drawing
+
+
+SCENARIO 3: CHESS GAME AUTOMATION (Visual Game State + Strategic Moves)
+=======================================================================
+Goal: go to chess.com, start a new game against computer (5 minute blitz), play the game by clicking pieces and valid destination squares, annotate your pieces and opponent pieces with labels my_pawn1 my_knight1 opp_queen1 etc, recall piece positions before each move, continue until checkmate or resignation
+
+Expected Behavior:
+- Opens browser (assumes already open) or clicks browser icon
+- Navigates to chess.com (types URL or clicks bookmark)
+- Starts new game vs computer
+- Analyzes board state visually
+- Annotates own pieces (my_pawn1, my_knight1, etc.)
+- Annotates opponent pieces (opp_pawn1, opp_queen1, etc.)
+- Plans moves using recall to check piece positions
+- Clicks piece, then clicks destination square
+- Updates annotations as pieces move/capture
+- Continues until game ends
+- Demonstrates: Complex state tracking, strategic planning, annotation-based memory
+
+Duration: 30-100 steps (full game)
+Tools Used: click, move, annotate, recall
+Success Criteria: Successfully completes at least 5 valid chess moves with annotation tracking
+
+
+ADVANCED SCENARIO 4: MULTI-FACE IDENTIFICATION (Annotation + Description)
+=========================================================================
+Goal: play a movie scene with multiple characters, annotate each person's face with descriptive labels like main_character_male, villain_face, sidekick_female, track their positions as they move across scenes, when a character speaks move cursor to their face, maintain annotation database throughout entire scene
+
+Expected Behavior:
+- Analyzes scene for all visible faces
+- Assigns semantic labels (not just face1, face2)
+- Descriptions include: gender, role guess, position
+- Tracks face positions as camera/actors move
+- Updates annotations when faces move significantly
+- Moves cursor to speaking character
+- Maintains consistent labels across scene cuts
+- Demonstrates: Advanced semantic understanding + spatial memory
+
+Duration: Continuous
+Tools Used: annotate, move, recall
+Success Criteria: 3+ faces annotated with semantic labels, cursor follows speaking character
+
+
+ADVANCED SCENARIO 5: UI AUTOMATION WITH MEMORY (Notepad++ Workflow)
+===================================================================
+Goal: open notepad++, annotate all visible toolbar buttons with descriptive labels (save_button, new_file_button, find_button etc), then use recall to click each annotated button in sequence to test them, type a test message, save file using recalled save_button location, close application
+
+Expected Behavior:
+- Opens Notepad++ application
+- Scans toolbar for all buttons
+- Annotates 5-10 toolbar buttons with descriptive names
+- Uses recall to click each button in turn
+- Demonstrates understanding of UI elements
+- Uses saved button locations for file operations
+- Types test content
+- Saves using recalled annotation
+- Demonstrates: UI element mapping + annotation-based navigation
+
+Duration: 20-40 steps
+Tools Used: click, annotate, recall, type
+Success Criteria: 5+ UI elements annotated, file saved using recalled button location
+
+
+STRESS TEST SCENARIO 6: RAPID FACE SWITCHING (Performance Test)
+================================================================
+Goal: play youtube video with multiple people, continuously move cursor to closest face to screen center, update target every 0.5 seconds (every screenshot), do not use annotations just pure visual tracking, continue for 50 steps
+
+Expected Behavior:
+- Rapid visual processing every frame
+- Calculates closest face to center (500, 500)
+- Moves cursor immediately without annotation overhead
+- Demonstrates pure vision-based tracking
+- Tests model inference speed
+- No memory system, pure reactive behavior
+
+Duration: 50 steps exactly
+Tools Used: move only
+Success Criteria: Cursor tracks closest-to-center face across 50 consecutive frames
+
+
+MINIMAL TEST SCENARIO 7: SIMPLE COORDINATION TEST (Validation)
+===============================================================
+Goal: click screen center (500,500), then move to top-left (100,100), then move to top-right (900,100), then move to bottom-right (900,900), then move to bottom-left (100,900), then move to center (500,500), then done
+
+Expected Behavior:
+- Executes exact sequence of moves
+- Forms a square pattern with cursor
+- Ends with done command
+- Demonstrates: Basic coordinate understanding, tool execution, completion detection
+
+Duration: 7 steps exactly
+Tools Used: click, move, done
+Success Criteria: Exact sequence executed, completes with done tool
+
+
+DEBUGGING SCENARIO 8: OVERLAY VISIBILITY TEST (System Validation)
+==================================================================
+Goal: move mouse to four corners in sequence (100,100) (900,100) (900,900) (100,900) waiting 3 seconds between each move to verify overlay annotations are visible on screen, then type test complete, then done
+
+Expected Behavior:
+- Moves to each corner slowly
+- Allows human to verify overlay shows green arrows
+- Allows human to verify text justifications appear
+- Types confirmation message
+- Completes cleanly
+- Demonstrates: Overlay system functionality validation
+
+Duration: 6 steps
+Tools Used: move, type, done
+Success Criteria: Human can see green arrows and yellow text on live screen (not just screenshots)
+
+
+INSTRUCTIONS FOR RUNNING DEMOS:
+================================
+
+1. Launch agent:
+   python agent.py
+
+2. When prompted, copy-paste one of the goals above
+
+3. For overlay test, answer 'y' when asked:
+   Run overlay test? (y/n): y
+   
+   You should see RED, GREEN, BLUE squares at top-left.
+   If you DON'T see them, the overlay system has a critical issue.
+
+4. Observe both:
+   - Live screen (should show colored overlays in real-time)
+   - Screenshots in dump/run_YYYYMMDD_HHMMSS/ (saved after each action)
+
+5. Stop execution:
+   - Wait for task completion (done tool)
+   - Or press Ctrl+C to interrupt gracefully
+
+6. Review logs:
+   - Check dump/run_YYYYMMDD_HHMMSS/log.txt for detailed action history
+   - Check annotations.json for spatial knowledge database
+   - Review step*.png screenshots to see annotated actions
+
+
+TROUBLESHOOTING:
+================
+
+If overlay not visible on live screen but visible in screenshots:
+- Windows layered window issue
+- Check test_overlay() shows colored squares
+- May need to run as administrator
+- Check antivirus not blocking window creation
+
+If model uses wrong coordinates:
+- Check log.txt for "norm(X,Y) px(X,Y)" format
+- Verify X,Y in commands are 0-1000 range
+- Check annotations.json contains both x_norm and x fields
+
+If model clicks instead of moves:
+- Goal must explicitly say "move cursor" not "click"
+- Check system prompt emphasizes move vs click difference
+- Review last 3 history <SIGNUM> for pattern
+
+If annotations not persisting:
+- Check annotations.json file is being written
+- Verify file permissions in dump directory
+- Check annotation labels are consistent (same spelling)
+
+
+EXPECTED PERFORMANCE METRICS:
+==============================
+
+Scenario 1 (Face Tracking):
+- Inference time: 5-10s per frame
+- Annotation creation: <1s
+- Face detection accuracy: ~70-80% (depends on video quality)
+- Tracking stability: Should maintain same face for 5+ consecutive frames
+
+Scenario 2 (Paint Drawing):
+- Total execution time: 2-4 minutes
+- Steps required: 15-30
+- Success rate: 60-80% (UI interaction complexity)
+
+Scenario 3 (Chess):
+- Move calculation time: 10-15s per move
+- Valid move rate: 40-60% (chess rules are complex for 2B models)
+- Annotation count: 20-32 pieces
+- Game completion: Rare (model will make illegal moves eventually)
+
+Scenario 7 (Coordination Test):
+- Should complete in <2 minutes
+- 100% success rate expected (simple deterministic task)
+- Validates core system functionality
+
+Scenario 8 (Overlay Test):
+- Human validation required
+- If squares not visible: CRITICAL ISSUE
+- If squares visible but annotations not: Font rendering issue
+```
+
+---
+
+This file serves as:
+1. **User manual** for demo scenarios
+2. **Test suite** for system validation  
+3. **Performance baseline** for expected behavior
+4. **Troubleshooting guide** for common issues
+
+Each scenario tests different aspects:
+- **Scenario 1**: Annotation system + tracking
+- **Scenario 2**: Multi-step workflows + application control
+- **Scenario 3**: Complex state management + strategic planning
+- **Scenario 7**: Basic functionality validation
+- **Scenario 8**: Overlay rendering validation
+
+Save this as `DEMO_TASKS.txt` in the same directory as the agent files.
